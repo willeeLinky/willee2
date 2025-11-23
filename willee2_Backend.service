@@ -1,0 +1,11 @@
+[Unit]
+Description=WILLEE : Web Interface for LINKY Live Extraction and Exploitation (Backend)
+After=network.target
+
+[Service]
+Type=simple
+ExecStart= /usr/bin/python3 "/home/pi/WilleeProject/willee2/willee2_backend.py"
+Restart=on-abort
+
+[Install]
+WantedBy=multi-user.target
