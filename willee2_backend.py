@@ -260,6 +260,9 @@ if __name__ == '__main__':
 
     ## PROGRESSION
     SQLConnection = connectToDatabase(database)
+
+    periode='' #TODO remove
+
     while True:
         linkyData = readDataFromGPIO()
         tableName, newDay = checkIfTodaysTableExists(SQLConnection)
@@ -278,7 +281,15 @@ if __name__ == '__main__':
         updateAndCommitTable_CurrentData(SQLConnection, 'PTEC', str(linkyData['PTEC']))
         updateAndCommitTable_CurrentData(SQLConnection, 'IINST', str(linkyData['IINST']))
         updateAndCommitTable_CurrentData(SQLConnection, 'IMAX', str(linkyData['IMAX']))
+
+        if periode != str(linkyData['PTEC']):
+            logging.info(str("Periode: " + str(linkyData['PTEC'])))
+            periode = str(linkyData['PTEC'])
+
+
+
     closeDataBase(SQLConnection)
+    time.sleep(7)
 
 
     if False:
