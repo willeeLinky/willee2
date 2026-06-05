@@ -66,13 +66,24 @@ def update_mean_power_figure_BASE(start_date):
                       showlegend=True,
                       xaxis_title="Jour",
                       yaxis_title="Consommation (kWh)")
+                      
+                      
+    #import numpy
+    #print("h_pleines")
+    #print(h_pleines)
+    #print(h_pleines[-1]-h_pleines[0])
+    #print(np.sum(h_pleines))
+    #print("--- \n h_creuses")
+    #print(h_creuses)
+    #print(h_creuses[-1]-h_creuses[0])
+    #print(np.sum(h_creuses))
     return fig
 
 if __name__ == '__main__':
     # https://plotly.com/python/histograms/
 
     database = os.path.dirname(os.path.realpath(__file__)) + '/DataBase.db'
-    database = 'DataBase.db'
+    # database = 'DataBase.db'
     tableName = "BASE_daily_mean_power"
 
 
